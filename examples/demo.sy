@@ -1,0 +1,41 @@
+// SysY example: showcases constant propagation (SCCP), LICM, GVN, DCE,
+// recursion, array access, and SysY runtime library I/O.
+
+const int N = 10;
+
+int fib(int n) {
+    if (n <= 1) {
+        return n;
+    }
+    return fib(n - 1) + fib(n - 2);
+}
+
+int compute_sum(int x, int y) {
+    int i = 0;
+    int sum = 0;
+    int unused = x * y + 42; // Dead code eliminated by DCE
+    while (i < N) {
+        // Loop-invariant expression (x * 3 + y * 2) hoisted by LICM
+        int inv = x * 3 + y * 2;
+        // Common subexpression eliminated by GVN
+        int cse = x * 3 + y * 2;
+        sum = sum + inv + cse + i;
+        i = i + 1;
+    }
+    return sum;
+}
+
+int main() {
+    int a[10];
+    int i = 0;
+    while (i < N) {
+        a[i] = fib(i);
+        i = i + 1;
+    }
+    putarray(N, a);
+
+    int res = compute_sum(4, 5);
+    putint(res);
+    putch(10);
+    return 0;
+}

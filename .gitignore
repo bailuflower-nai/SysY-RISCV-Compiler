@@ -1,0 +1,11 @@
+*.o
+*.a
+*.out
+*.exe
+*.s
+*_dump.txt
+compiler
+test
+test_compiler
+.DS_Store
+.vscode/
